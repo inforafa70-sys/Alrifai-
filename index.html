@@ -28,13 +28,13 @@ button.red{background:#dc2626}
 </head>
 <body>
 <div class="header"><h1>🏪 متجر الرفاعي</h1><p>نظام مبيعات - بدون انترنت</p></div>
-<div id="login" class="card">
+<div id="login" class="card hidden">
 <h3>🔒 ادخل الرقم السري</h3>
 <input type="password" id="pin" placeholder="الرمز: 1234" inputmode="numeric">
 <button onclick="login()">دخول</button>
 <p class="small">الرمز الافتراضي: 1234</p>
 </div>
-<div id="app" class="hidden">
+<div id="app" class="">
 <div class="tabs">
 <button id="t1" class="active" onclick="show('sale')">بيع</button>
 <button id="t2" onclick="show('customers')">زباين</button>
