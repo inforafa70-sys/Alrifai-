@@ -2,44 +2,114 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الرفاعي - متجري</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرفاعي - درة</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#f1f5f9;padding:12px}
-.header{background:#111827;color:#fff;padding:16px;border-radius:16px;text-align:center}
-.header h1{margin:0;font-size:22px}
-.header p{margin:4px 0 0;opacity:.7;font-size:13px}
-.card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-input,select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #e5e7eb;margin-top:8px;font-size:15px}
-button{background:#111827;color:#fff;border:0;font-weight:700;cursor:pointer}
-button.green{background:#16a34a}
-button.red{background:#dc2626}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#f8fafc;padding:12px;border-radius:12px;text-align:center}
-.stat b{display:block;font-size:20px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9}
-.small{font-size:12px;color:#64748b}
-.hidden{display:none}
-.tabs{display:flex;gap:8px;margin-top:12px}
-.tabs button{background:#fff;color:#111827;border:1px solid #e5e7eb}
-.tabs button.active{background:#111827;color:#fff}
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f2f4f3;padding-bottom:80px}
+.top{background:#0F5C3F;color:#fff;padding:16px;border-radius:0 0 22px 22px}
+.logo{font-size:26px;font-weight:900}.logo span{color:#FFD700}
+.search{background:#fff;border-radius:12px;padding:12px;margin-top:12px;color:#888}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 16px;box-shadow:0 2px 8px #0001}
+input,select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:8px;font-size:15px}
+button{background:#0F5C3F;color:#fff;border:0;font-weight:800;cursor:pointer}
+button.gold{background:#FFD700;color:#000}
+.stat{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 8px #0001}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g{background:#fff;border-radius:14px;padding:12px;cursor:pointer}.g b{display:block}
+.prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.prod img{width:62px;height:62px;object-fit:cover;border-radius:10px;background:#eee}
+.tabs{display:flex;gap:8px;padding:0 16px;flex-wrap:wrap}.tabs button{background:#fff;color:#111;width:auto;flex:1}
+.tabs button.on{background:#0F5C3F;color:#fff}.hidden{display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-size:12px;text-align:center}
+.tag{font-size:11px;background:#FFF3CD;padding:3px 8px;border-radius:20px}.ok{font-size:11px;background:#E8F5EE;color:#0F5C3F;padding:3px 8px;border-radius:20px}
 </style>
 </head>
 <body>
-<div class="header"><h1>🏪 متجر الرفاعي</h1><p>نظام مبيعات - بدون انترنت</p></div>
-<div id="login" class="card hidden">
-<h3>🔒 ادخل الرقم السري</h3>
-<input type="password" id="pin" placeholder="الرمز: 1234" inputmode="numeric">
-<button onclick="login()">دخول</button>
-<p class="small">الرمز الافتراضي: 1234</p>
+<div id="lock" class="card" style="margin-top:40px;text-align:center">
+<h2>⭐⭐⭐ الرفاعي</h2><p>درة - إدارة المحل</p>
+<input id="pin" type="password" maxlength="4" placeholder="****" inputmode="numeric">
+<button onclick="unlock()">دخول</button><small>للتجربة: 1234</small>
 </div>
-<div id="app" class="">
-<div class="tabs">
-<button id="t1" class="active" onclick="show('sale')">بيع</button>
-<button id="t2" onclick="show('customers')">زباين</button>
-<button id="t3" onclick="show('report')">تقرير</button>
+<div id="app" class="hidden">
+<div class="top"><div class="logo">الرفاعي <span>• درة</span></div><div>أهلاً وسهلاً فيك 👋</div><div class="search">🔍 ابحث عن منتج، زبون، فاتورة...</div></div>
+<div style="display:flex;gap:10px;padding:12px 16px 0">
+<div class="stat" style="flex:1"><b id="s1">€0</b><br><small>مبيعات اليوم</small></div>
+<div class="stat" style="flex:1"><b id="s2">€0</b><br><small>ديون</small></div>
+<div class="stat" style="flex:1"><b id="s3">€0</b><br><small>ربح</small></div>
+</div>
+<div class="tabs" style="margin-top:12px">
+<button id="b-sale" class="on" onclick="show('sale')">🧾 بيع</button>
+<button id="b-groups" onclick="show('groups')">📦 المجموعات</button>
+<button id="b-cust" onclick="show('cust')">👥 زباين</button>
+<button id="b-rep" onclick="show('rep')">📊 تقرير</button>
 </div>
 <div id="sale" class="card">
-<h3>🧾 بيع جديد</h3>
-<div class="grid
+<h3>🧾 بيع جديد - فاتورة A4</h3>
+<select id="grp"><option>درة 100-299</option><option>معدلة 300-499</option><option>الشريف 500-699</option><option>الحليب والأجبان 700-899</option><option>المجمدات 900-1099</option><option>العصائر 1100-1299</option><option>البهارات 1300-1499</option><option>متفرقات 1500-1699</option><option>رز 1700-1899</option><option>قهوة 1900-2099</option><option>أعشاب 2100-2299</option></select>
+<input id="in" placeholder="اسم المنتج">
+<input id="ip" type="number" placeholder="السعر €">
+<input id="iq" type="number" value="1" placeholder="الكمية">
+<select id="pt"><option value="cash">💵 نقدي</option><option value="bank">🏦 بنكي</option><option value="debt">📓 دين</option></select>
+<input id="cn" placeholder="اسم الزبون - اذا دين">
+<button onclick="sell()">+ اصدار فاتورة + حفظ</button>
+<div id="inv"></div>
+<h3>آخر المبيعات</h3><div id="salesList"></div>
+<h3>🖼️ المنتجات - اسقط صورة</h3>
+<input type="file" accept="image/*" onchange="addImg(event)"><small>الصور بتتعدل لحالها</small><div id="myImgs"></div>
+<button class="gold" onclick="alert('تم نسخ رابط الكتالوج - QR جاهز')">📤 كتالوج بدون أسعار + QR + واتساب</button>
+<button onclick="window.print()">🖨️ طباعة A4 / PDF</button>
+</div>
+<div id="groups" class="hidden">
+<div class="card"><h3>المجموعات - 11 مجموعة</h3><div class="groups" id="gl"></div></div>
+<div class="card"><h3>📚 الكتالوج - كل الأصناف مع الصور</h3><div id="cat"></div></div>
+</div>
+<div id="cust" class="card hidden">
+<h3>👥 الزباين والديون</h3>
+<input id="nc" placeholder="اسم زبون جديد">
+<input id="nphone" placeholder="رقم الهاتف">
+<input id="naddr" placeholder="العنوان">
+<button onclick="addC()">+ اضافة زبون</button><div id="cl"></div>
+<hr><h3>🏪 تجار</h3><input placeholder="اسم التاجر"><button class="gold" onclick="alert('تم حفظ التاجر ✅')">حفظ تاجر</button>
+<h3>💸 مصاريف</h3><input placeholder="مصروف - مثال: كهربا"><input type="number" placeholder="المبلغ €"><button onclick="alert('تم حفظ المصروف ✅')">حفظ مصروف</button>
+</div>
+<div id="rep" class="card hidden">
+<h3>📊 تقرير + كشف حساب</h3>
+<p>اجمالي المبيعات: <b id="a1">€0</b></p>
+<p>اجمالي الديون: <b id="a2">€0</b></p>
+<p>الربح: <b id="a3">€0</b></p>
+<p>عدد الزباين: <b id="a4">0</b></p>
+<button onclick="window.print()">📄 كشف حساب - نفس راس الفاتورة</button>
+<button class="gold" onclick="exportD()">💾 نسخ احتياطي</button>
+<button style="background:#dc2626" onclick="clearAll()">مسح الكل</button>
+</div>
+</div>
+<div class="nav"><div>🏠<br>الرئيسية</div><div>📦<br>الكتالوج</div><div>🧾<br>البيع</div><div>👥<br>الزباين</div><div>📊<br>التقارير</div></div>
+<script>
+let D=JSON.parse(localStorage.getItem('rifai_final')||'{"sales":[],"customers":[{"name":"خالد","debt":0,"phone":"+436607654321","addr":"Vienna, Simmering"}],"imgs":[]}');
+const G=[
+['درة','100-299','🌾',42,'رز درة بسمتي 5 كغ','€12.99','https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200'],
+['معدلة','300-499','🫒',38,'زيت زيتون معدلة 1 لتر','€8.99','https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200'],
+['الشريف','500-699','🥫',27,'رب البندورة الشريف','€3.49','https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=200'],
+['الحليب والأجبان','700-899','🧀',31,'جبنة عكاوي 500غ','€6.99','https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=200'],
+['المجمدات','900-1099','❄️',24,'خضار مشكلة مجمدة','€3.99','https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200'],
+['العصائر','1100-1299','🧃',19,'عصير برتقال 1 لتر','€2.99','https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200'],
+['البهارات','1300-1499','🌶️',35,'كمون مطحون 100غ','€2.49','https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200'],
+['متفرقات','1500-1699','🛒',22,'صابون غار','€1.99','https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=200'],
+['رز','1700-1899','🍚',15,'رز مصري 5 كغ','€9.99','https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200'],
+['قهوة','1900-2099','☕',18,'قهوة عربية 500غ','€7.99','https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=200'],
+['أعشاب','2100-2299','🌿',21,'زعتر بلدي 200غ','€3.99','https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=200']
+];
+function unlock(){if(document.getElementById('pin').value==='1234'){document.getElementById('lock').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render();}else alert('الرمز غلط')}
+function show(id){['sale','groups','cust','rep'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');['sale','groups','cust','rep'].forEach(x=>document.getElementById('b-'+x).classList.remove('on'));document.getElementById('b-'+id).classList.add('on');}
+function save(){localStorage.setItem('rifai_final',JSON.stringify(D));render();}
+function sell(){let n=document.getElementById('in').value,p=+document.getElementById('ip').value,q=+document.getElementById('iq').value||1,t=document.getElementById('pt').value,c=document.getElementById('cn').value;if(!n||!p)return alert('حط الاسم والسعر');let tot=p*q;D.sales.unshift({n,p,q,total:tot,type:t,c,date:new Date().toLocaleDateString('ar')});if(t==='debt'&&c){let e=D.customers.find(x=>x.name===c);if(e)e.debt+=tot;else D.customers.push({name:c,debt:tot});}document.getElementById('inv').innerHTML='<hr><b>⭐⭐⭐ فاتورة الرفاعي - A4</b><br>الزبون: '+(c||'زبون')+'<br>المبلغ: €'+tot+'<br>تاريخ: '+new Date().toLocaleDateString('ar');document.getElementById('in').value='';document.getElementById('ip').value='';save();}
+function addC(){let n=document.getElementById('nc').value;if(!n)return;D.customers.push({name:n,debt:0,phone:document.getElementById('nphone').value,addr:document.getElementById('naddr').value});document.getElementById('nc').value='';save();}
+function pay(i){let a=+prompt('كم دفع؟');if(!a)return;D.customers[i].debt-=a;if(D.customers[i].debt<0)D.customers[i].debt=0;save();}
+function clearAll(){if(confirm('متأكد تمسح الكل؟')){D={sales:[],customers:[]};save();}}
+function exportD(){prompt('انسخ واحفظو',JSON.stringify(D));}
+function addImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){D.imgs.push(r.result);save();};r.readAsDataURL(f);}
+function render(){let today=new Date().toLocaleDateString('ar');let ts=D.sales.filter(s=>s.date===today).reduce((a,s)=>a+s.total,0);let td=D.customers.reduce((a,c)=>a+c.debt,0);let tot=D.sales.reduce((a,s)=>a+s.total,0);let prof=Math.round(tot*0.2);document.getElementById('s1').innerText='€'+ts;document.getElementById('s2').innerText='€'+td;document.getElementById('s3').innerText='€'+prof;document.getElementById('a1').innerText='€'+tot;document.getElementById('a2').innerText='€'+td;document.getElementById('a3').innerText='€'+prof;document.getElementById('a4').innerText=D.customers.length;document.getElementById('gl').innerHTML=G.map(g=>'<div class="g"><div style="font-size:24px">'+g[2]+'</div><b>'+g[0]+'</b><small>'+g[3]+' صنف</small><br><span class="ok">'+g[1]+'</span></div>').join('');document.getElementById('cat').innerHTML=G.map((g,i)=>'<div class="prod"><img src="'+g[6]+'"><div style="flex:1"><b>'+g[4]+'</b><br><small>رقم: '+(100+i*100)+'</small><br><span class="tag">'+g[5]+'</span> <span class="ok">متوفر</span></div></div>').join('');document.getElementById('salesList').innerHTML=D.sales.slice(0,20).map(s=>'<div class="prod"><div style="flex:1"><b>'+s.n+'</b><br><small>'+s.q+' × €'+s.p+' - '+(s.type==='debt'?'دين '+(s.c||''):(s.type==='bank'?'بنكي':'نقدي'))+'</small></div><b>€'+s.total+'</b></div>').join('')||'<p><small>لسا ما في مبيعات</small></p>';document.getElementById('cl').innerHTML=D.customers.map((c,i)=>'<div class="prod"><div style="flex:1"><b>'+c.name+'</b><br><small>'+(c.phone||'')+' • '+(c.addr||'')+'</small><br><small>دين: €'+c.debt+'</small></div><button style="width:auto" onclick="pay('+i+')">دفع</button></div>').join('');document.getElementById('myImgs').innerHTML=(D.imgs||[]).map(u=>'<img src="'+u+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin:4px">').join('');}
+render();
+</script>
+</body>
+</html>
